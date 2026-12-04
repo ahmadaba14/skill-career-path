@@ -1,0 +1,12 @@
+{
+  "name": "career-path-planner-marketplace",
+  "description": "Career planning plugins by ahmadaba14.",
+  "owner": { "name": "ahmadaba14" },
+  "plugins": [
+    {
+      "name": "career-path-planner",
+      "source": "./",
+      "description": "Builds a personalised 10-year career path from a resume and a few answers, with certifications, study and one recommended route."
+    }
+  ]
+}

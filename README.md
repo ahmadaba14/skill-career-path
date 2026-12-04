@@ -23,17 +23,31 @@ Every certification, licence and course links to its official page. Every role c
 ## What is in the folder
 
 ```
-career-path/
+.claude-plugin/
+  plugin.json                 Plugin manifest
+  marketplace.json            Lets you add this repo as a marketplace for testing
+skills/career-path/
   SKILL.md                    The instructions (start here)
-  README.md                   This file
   references/                 One Markdown file per field, plus link and job-post rules
   assets/                     Graph template, data schema, sample data
   scripts/build_graph.py      Builds the HTML page from a JSON file (Python 3, no packages)
+adapters/                     Instruction files for Codex, Gemini CLI and Cursor
+all-in-one/                   Single-file version for chat apps with no file access
+LICENSE                       MIT
 ```
 
 Fields covered: design and UX, software, data and AI, product, finance, HR, marketing, sales, operations, medicine, nursing and allied health, pharmacy and life sciences, health administration, engineering (mechanical, electrical, civil and others), energy and environment, architecture and construction, research science, education, law and compliance, and a generic fallback for anything else.
 
 ## Install
+
+### As a Claude Code plugin
+
+```bash
+/plugin marketplace add ahmadaba14/skill-career-path
+/plugin install career-path-planner@career-path-planner-marketplace
+```
+
+Then ask about your career, for example "Where can I take my career? Here is my resume." The skill starts on its own. Once the plugin is listed in the Anthropic directory you can install it from there instead.
 
 ### From GitHub (quickest)
 
@@ -65,15 +79,15 @@ The folder must be named `career-path`. Update later with `git pull` inside that
 - claude.ai or desktop: open Settings, then Capabilities or Skills, and upload `career-path.skill`.
 - Claude Code: unzip `career-path.skill` into `~/.claude/skills/` (user-wide) or `.claude/skills/` (one project). The folder must be named `career-path`.
 
-**Tools that read `SKILL.md` folders** (several coding agents follow this open format): copy the `career-path/` folder into that tool's skills directory. Check the tool's docs for the path.
+**Tools that read `SKILL.md` folders** (several coding agents follow this open format): copy the `skills/career-path/` folder into that tool's skills directory. Check the tool's docs for the path.
 
 **OpenAI Codex CLI and other tools that read `AGENTS.md`**
-1. Copy `career-path/` into your project, for example `tools/career-path/`.
+1. Copy `skills/career-path/` into your project (keep the path `skills/career-path/`, or edit the path inside the adapter file).
 2. Copy `adapters/AGENTS.md` into the project root, or append it to the file you already have. Edit the path inside it if you used another folder.
 
-**Gemini CLI**: copy `career-path/` into your project and put `adapters/GEMINI.md` in the project root (edit the path inside if needed).
+**Gemini CLI**: copy `skills/career-path/` into your project and put `adapters/GEMINI.md` in the project root (edit the path inside if needed).
 
-**Cursor**: copy `career-path/` into your project and `adapters/cursor-career-path.mdc` into `.cursor/rules/`.
+**Cursor**: copy `skills/career-path/` into your project and `adapters/cursor-career-path.mdc` into `.cursor/rules/`.
 
 **Chat apps with no file access (ChatGPT, Gemini, Copilot, others)**
 1. Open `all-in-one/career-path-all-in-one.md`. It holds the instructions and every reference file in one document, about 30k tokens.
@@ -129,10 +143,10 @@ You do not need a special phrase. Any question about your career direction trigg
 If the AI wrote a career data JSON file but cannot run code:
 
 ```
-python3 scripts/build_graph.py my-career.json my-career.html
+python3 skills/career-path/scripts/build_graph.py my-career.json my-career.html
 ```
 
-Open `my-career.html` in any browser. The script checks the data and prints warnings, for example a home-page link where a specific page is needed. The JSON format is in `assets/data-schema.md`.
+Open `my-career.html` in any browser. The script checks the data and prints warnings, for example a home-page link where a specific page is needed. The JSON format is in `skills/career-path/assets/data-schema.md`.
 
 ## Add or change a field
 
@@ -149,9 +163,16 @@ Limits to know about:
 - Reference files are directional views of a field, not forecasts. The skill confirms the volatile parts online when it can.
 - Pay, fees and licence rules change. The skill leaves out figures it cannot source.
 
-## Privacy
+## Privacy and data handling
 
-The skill uses the resume and answers only to build the path. It does not need accounts or keys.
+What the plugin runs, sends and fetches:
+
+- **Your resume and answers** stay in your conversation with Claude. The plugin has no server, no analytics, no accounts and no API keys, and it stores nothing.
+- **Web search and page fetches** are made by Claude's own search and fetch tools to check current credentials, fees and public job posts. The queries name a job title, a field and a country. The skill is told not to put your name, employer, contact details or other resume text into a search query or URL.
+- **One local script**, `skills/career-path/scripts/build_graph.py`, runs only for the Detailed view. It uses Python 3's standard library, reads a JSON file Claude wrote, and writes one HTML file. It makes no network calls and sends nothing anywhere. The page it writes loads no external scripts or fonts.
+- **No hooks, no MCP servers, no package installs, and no changes to your Claude settings or permissions.**
+
+The plugin does not collect personal data. It is not aimed at people under 18.
 
 ## Not career, legal or medical advice
 
