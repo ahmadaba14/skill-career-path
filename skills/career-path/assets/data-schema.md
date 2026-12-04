@@ -1,6 +1,6 @@
 # Career data schema
 
-Write one JSON file in this shape, then run `scripts/build_graph.py`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
+Write one JSON file in this shape, then run the builder in `scripts/build-graph.md`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
 
 ```json
 {

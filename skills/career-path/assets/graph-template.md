@@ -1,3 +1,8 @@
+# Graph page template
+
+The HTML page that `scripts/build-graph.md` fills with the career data. Do not read this file; the builder uses it.
+
+~~~html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -528,3 +533,4 @@ fitAll(false);
 </script>
 </body>
 </html>
+~~~

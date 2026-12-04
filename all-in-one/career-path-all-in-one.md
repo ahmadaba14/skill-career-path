@@ -103,10 +103,16 @@ Do not build a graph. When the user picks another path, expand it the same way.
 
 ## Output: Detailed view
 
-Spend tokens on the thinking, not markup. Do not read `assets/sample-data.json` or `assets/graph-template.html`.
+Spend tokens on the thinking, not markup. Do not read `assets/sample-data.json` or `assets/graph-template.md`.
 
 1. Write the career data as JSON following `assets/data-schema.md`. Keep each assumption under 70 characters. Keep text fields short.
-2. Run `python3 scripts/build_graph.py <data.json> <output.html>` from this skill's folder (the folder that holds this file; the script needs only Python 3 and no packages). Fix any error it reports; read its warnings and fix those that are real.
+2. From this skill's folder (the folder that holds this file), run the builder in `scripts/build-graph.md` without reading that file (it needs only Python 3 and no packages; use `python` if `python3` is not found):
+
+   ```
+   python3 -c "import re;s=open('scripts/build-graph.md',encoding='utf-8').read();exec(re.search(r'~~~python\n(.*?)\n~~~',s,re.S).group(1),{'__name__':'__main__','__file__':'scripts/build-graph.md'})" <data.json> <output.html>
+   ```
+
+   Fix any error it reports; read its warnings and fix those that are real.
 3. Share the page: publish it if your environment can host pages or artifacts, otherwise give the user the HTML file. Do not open it in a browser unless something looks wrong.
 4. In chat, add a short summary of at most 150 words: the recommended path in one line, two or three sentences of rationale, the runner-up in one line, and a short list of what you could not verify. Do not list the steps, repeat the graph, or repeat the link.
 
@@ -1435,7 +1441,7 @@ Directional views from industry trend reports, not forecasts. Confirm with fresh
 
 # Career data schema
 
-Write one JSON file in this shape, then run `scripts/build_graph.py`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
+Write one JSON file in this shape, then run the builder in `scripts/build-graph.md`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
 
 ```json
 {

@@ -1,10 +1,22 @@
-#!/usr/bin/env python3
+# Graph builder
+
+Checks the career data JSON and writes the interactive graph page. Python 3 standard library only; no network calls.
+
+Run it from the skill folder (the folder holding `SKILL.md`). This command runs the code block below directly, so you do not need to read this file:
+
+~~~sh
+python3 -c "import re;s=open('scripts/build-graph.md',encoding='utf-8').read();exec(re.search(r'~~~python\n(.*?)\n~~~',s,re.S).group(1),{'__name__':'__main__','__file__':'scripts/build-graph.md'})" <data.json> <output.html>
+~~~
+
+Use `python` instead of `python3` if that is the name on this machine.
+
+~~~python
 """Build a self-contained career-path graph page.
 
-Usage: python build_graph.py <data.json> <output.html>
+Usage (from the skill folder): see the command in scripts/build-graph.md
 
 Reads the career data, checks it for common mistakes, and injects it into
-assets/graph-template.html. Prints warnings for problems that would make the
+the html block of assets/graph-template.md. Prints warnings for problems that would make the
 graph hard to read, and exits with an error for problems that would break it.
 """
 import json
@@ -13,7 +25,8 @@ from pathlib import Path
 
 PLACEHOLDER = '"__CAREER_DATA__"'
 ROOT = Path(__file__).resolve().parent.parent
-TEMPLATE = ROOT / "assets" / "graph-template.html"
+TEMPLATE = ROOT / "assets" / "graph-template.md"
+import re
 from urllib.parse import urlparse
 
 NODE_TYPES = {"role", "cert", "education"}
@@ -128,7 +141,10 @@ def main():
         for e in errors:
             print(f"error: {e}")
         sys.exit(1)
-    template = TEMPLATE.read_text(encoding="utf-8")
+    m = re.search(r"~~~html\n(.*?)\n~~~", TEMPLATE.read_text(encoding="utf-8"), re.S)
+    if not m:
+        sys.exit("error: no html block found in assets/graph-template.md")
+    template = m.group(1)
     if PLACEHOLDER not in template:
         sys.exit("error: template is missing the data placeholder")
     # Escape "</" so the data cannot close the script tag early.
@@ -141,3 +157,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+~~~

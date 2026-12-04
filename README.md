@@ -30,7 +30,7 @@ skills/career-path/
   SKILL.md                    The instructions (start here)
   references/                 One Markdown file per field, plus link and job-post rules
   assets/                     Graph template, data schema, sample data
-  scripts/build_graph.py      Builds the HTML page from a JSON file (Python 3, no packages)
+  scripts/build-graph.md      Builds the HTML page from a JSON file (Python 3, no packages)
 adapters/                     Instruction files for Codex, Gemini CLI and Cursor
 all-in-one/                   Single-file version for chat apps with no file access
 LICENSE                       MIT
@@ -83,11 +83,11 @@ The folder must be named `career-path`. Update later with `git pull` inside that
 
 **OpenAI Codex CLI and other tools that read `AGENTS.md`**
 1. Copy `skills/career-path/` into your project (keep the path `skills/career-path/`, or edit the path inside the adapter file).
-2. Copy `adapters/AGENTS.md` into the project root, or append it to the file you already have. Edit the path inside it if you used another folder.
+2. Copy `adapters/codex-agents.md` into the project root as `AGENTS.md`, or append it to the file you already have. Edit the path inside it if you used another folder.
 
 **Gemini CLI**: copy `skills/career-path/` into your project and put `adapters/GEMINI.md` in the project root (edit the path inside if needed).
 
-**Cursor**: copy `skills/career-path/` into your project and `adapters/cursor-career-path.mdc` into `.cursor/rules/`.
+**Cursor**: copy `skills/career-path/` into your project and save `adapters/cursor-career-path.md` in `.cursor/rules/` as `cursor-career-path.mdc`.
 
 **Chat apps with no file access (ChatGPT, Gemini, Copilot, others)**
 1. Open `all-in-one/career-path-all-in-one.md`. It holds the instructions and every reference file in one document, about 30k tokens.
@@ -143,10 +143,11 @@ You do not need a special phrase. Any question about your career direction trigg
 If the AI wrote a career data JSON file but cannot run code:
 
 ```
-python3 skills/career-path/scripts/build_graph.py my-career.json my-career.html
+cd skills/career-path
+python3 -c "import re;s=open('scripts/build-graph.md',encoding='utf-8').read();exec(re.search(r'~~~python\n(.*?)\n~~~',s,re.S).group(1),{'__name__':'__main__','__file__':'scripts/build-graph.md'})" ../../my-career.json ../../my-career.html
 ```
 
-Open `my-career.html` in any browser. The script checks the data and prints warnings, for example a home-page link where a specific page is needed. The JSON format is in `skills/career-path/assets/data-schema.md`.
+The script lives in a Python code block inside `scripts/build-graph.md`; this command runs that block. Open `my-career.html` in any browser. The script checks the data and prints warnings, for example a home-page link where a specific page is needed. The JSON format is in `skills/career-path/assets/data-schema.md`.
 
 ## Add or change a field
 
@@ -169,7 +170,7 @@ What the plugin runs, sends and fetches:
 
 - **Your resume and answers** stay in your conversation with Claude. The plugin has no server, no analytics, no accounts and no API keys, and it stores nothing.
 - **Web search and page fetches** are made by Claude's own search and fetch tools to check current credentials, fees and public job posts. The queries name a job title, a field and a country. The skill is told not to put your name, employer, contact details or other resume text into a search query or URL.
-- **One local script**, `skills/career-path/scripts/build_graph.py`, runs only for the Detailed view. It uses Python 3's standard library, reads a JSON file Claude wrote, and writes one HTML file. It makes no network calls and sends nothing anywhere. The page it writes loads no external scripts or fonts.
+- **One local script**, the Python block in `skills/career-path/scripts/build-graph.md`, runs only for the Detailed view. It uses Python 3's standard library, reads a JSON file Claude wrote, and writes one HTML file. It makes no network calls and sends nothing anywhere. The page it writes loads no external scripts or fonts.
 - **No hooks, no MCP servers, no package installs, and no changes to your Claude settings or permissions.**
 
 The plugin does not collect personal data. It is not aimed at people under 18.
