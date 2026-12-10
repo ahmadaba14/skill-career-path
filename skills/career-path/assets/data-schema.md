@@ -1,6 +1,6 @@
 # Career data schema
 
-Write one JSON file in this shape, then run the builder in `scripts/build-graph.md`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
+Write one JSON file in this shape, then follow the Detailed view steps in `SKILL.md`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
 
 ```json
 {
@@ -86,9 +86,19 @@ Write one JSON file in this shape, then run the builder in `scripts/build-graph.
 
 ## Links and sources
 
-- **Deep links only.** A link must open the exact page that holds the information, never a home page, a general listing or a search page. For a long document, link the section and name it in `where`. The builder warns about home-page links.
+- **Deep links only.** A link must open the exact page that holds the information, never a home page, a general listing or a search page. For a long document, link the section and name it in `where`. Check for home-page links before building.
 - Every role node needs `jobPosts` (counts from the postings you read, see `references/job-post-research.md`) and a posting or board page in its `sources` (with `kind: "job post"`).
 - Every certification, course and degree needs a `url` that points to the **official provider page for that exact credential** (the awarding body or the course host), not a blog, a reseller or a search-result page. Put it on each item in a role's `certs` list and on stand-alone `cert` and `education` nodes.
 - Every role node needs `sources`: 1 to 3 pages that back its outlook, requirements or typical scope (a job-family page, a labour agency report, an industry trend report, a professional body page). Every path needs `sources` too, for its overall case.
-- Use only URLs you opened or that a search returned in this session. Never write a URL from memory. If you cannot verify a link, leave `url` out; the page then shows "official link not verified yet" and the builder warns you. A missing link is better than a wrong one.
+- Use only URLs you opened or that a search returned in this session. Never write a URL from memory. If you cannot verify a link, leave `url` out; the page then shows "official link not verified yet". A missing link is better than a wrong one.
 - Links open in a new tab. Only http and https links are shown.
+
+## Check before building
+
+The page breaks or misleads if these are wrong:
+
+- `recommendedPathId` matches a path `id`, and every `forksFrom.nodeId` matches a node `id`.
+- Every path has at least one node, and node `id` values are unique.
+- Every node has a `type` of `role`, `cert` or `education` and a numeric `year` from 0 to `horizonYears`.
+- Every link starts with `https://` or `http://` and points to an exact page, not a home page.
+- Inside the page, write any `</` within a text value as `<\/`, so the data cannot end the page's script early.

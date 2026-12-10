@@ -1,8 +1,8 @@
 # Graph page template
 
-The HTML page that `scripts/build-graph.md` fills with the career data. Do not read this file; the builder uses it.
+The page for the Detailed view. Copy the html block below and replace its two placeholders, as the Detailed view steps describe.
 
-~~~html
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -533,4 +533,4 @@ fitAll(false);
 </script>
 </body>
 </html>
-~~~
+```

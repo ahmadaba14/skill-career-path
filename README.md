@@ -30,7 +30,6 @@ skills/career-path/
   SKILL.md                    The instructions (start here)
   references/                 One Markdown file per field, plus link and job-post rules
   assets/                     Graph template, data schema, sample data
-  scripts/build-graph.md      Builds the HTML page from a JSON file (Python 3, no packages)
 adapters/                     Instruction files for Codex, Gemini CLI and Cursor
 all-in-one/                   Single-file version for chat apps with no file access
 LICENSE                       MIT
@@ -93,7 +92,7 @@ The folder must be named `career-path`. Update later with `git pull` inside that
 1. Open `all-in-one/career-path-all-in-one.md`. It holds the instructions and every reference file in one document, about 30k tokens.
 2. Paste it as the first message, or add it to a custom GPT, Gem or project as instructions or knowledge.
 3. Then say what you want, for example "Where can I take my career?" and attach your resume.
-4. In this mode you get the Simpler view. For the Detailed view use a tool that can run Python, or follow "Build the graph yourself" below.
+4. In this mode you get the Simpler view. For the Detailed view use a tool that can read and write files, or follow "Build the graph yourself" below.
 
 ## Example prompts
 
@@ -136,18 +135,17 @@ You do not need a special phrase. Any question about your career direction trigg
 |---|---|---|
 | Web search and page reading | Current credentials, fees, job posts, outlook | The skill works from its reference files, labels everything unverified and gives no posting counts |
 | Reading files in the skill folder | References and templates | Paste the one reference file for your field |
-| Python 3 (standard library only) | Building the Detailed graph page | Use the Simpler view, or build the graph yourself |
+| Writing files | Saving the Detailed graph page | Use the Simpler view, or build the graph yourself |
 
 ## Build the graph yourself
 
-If the AI wrote a career data JSON file but cannot run code:
+If the AI gave you the career data JSON but could not write the page:
 
-```
-cd skills/career-path
-python3 -c "import re;s=open('scripts/build-graph.md',encoding='utf-8').read();exec(re.search(r'~~~python\n(.*?)\n~~~',s,re.S).group(1),{'__name__':'__main__','__file__':'scripts/build-graph.md'})" ../../my-career.json ../../my-career.html
-```
+1. Open `skills/career-path/assets/graph-template.md` and copy everything inside its html block into a new file called `my-career.html`.
+2. In that file, replace `"__CAREER_DATA__"` (quotes included) with your JSON, and `__PAGE_TITLE__` with a title.
+3. Open `my-career.html` in any browser.
 
-The script lives in a Python code block inside `scripts/build-graph.md`; this command runs that block. Open `my-career.html` in any browser. The script checks the data and prints warnings, for example a home-page link where a specific page is needed. The JSON format is in `skills/career-path/assets/data-schema.md`.
+The JSON format is in `skills/career-path/assets/data-schema.md`.
 
 ## Add or change a field
 
@@ -170,7 +168,7 @@ What the plugin runs, sends and fetches:
 
 - **Your resume and answers** stay in your conversation with Claude. The plugin has no server, no analytics, no accounts and no API keys, and it stores nothing.
 - **Web search and page fetches** are made by Claude's own search and fetch tools to check current credentials, fees and public job posts. The queries name a job title, a field and a country. The skill is told not to put your name, employer, contact details or other resume text into a search query or URL.
-- **One local script**, the Python block in `skills/career-path/scripts/build-graph.md`, runs only for the Detailed view. It uses Python 3's standard library, reads a JSON file Claude wrote, and writes one HTML file. It makes no network calls and sends nothing anywhere. The page it writes loads no external scripts or fonts.
+- **No scripts or programs.** The plugin is instructions and data only. For the Detailed view, Claude writes one HTML file from the page template. That page contains its own JavaScript for pan, zoom and panels, loads no external scripts or fonts, and makes no network calls.
 - **No hooks, no MCP servers, no package installs, and no changes to your Claude settings or permissions.**
 
 The plugin does not collect personal data. It is not aimed at people under 18.

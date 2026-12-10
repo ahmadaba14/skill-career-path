@@ -99,27 +99,22 @@ Do not build a graph. When the user picks another path, expand it the same way.
 
 ## Output: Detailed view
 
-Spend tokens on the thinking, not markup. Do not read `assets/sample-data.json` or `assets/graph-template.md`.
+Spend tokens on the thinking, not new markup. The page design already exists, so do not redesign it. Do not read `assets/sample-data.json`.
 
-1. Write the career data as JSON following `assets/data-schema.md`. Keep each assumption under 70 characters. Keep text fields short.
-2. From this skill's folder (the folder that holds this file), run the builder in `scripts/build-graph.md` without reading that file (it needs only Python 3 and no packages; use `python` if `python3` is not found):
-
-   ```
-   python3 -c "import re;s=open('scripts/build-graph.md',encoding='utf-8').read();exec(re.search(r'~~~python\n(.*?)\n~~~',s,re.S).group(1),{'__name__':'__main__','__file__':'scripts/build-graph.md'})" <data.json> <output.html>
-   ```
-
-   Fix any error it reports; read its warnings and fix those that are real.
-3. Share the page: publish it if your environment can host pages or artifacts, otherwise give the user the HTML file. Do not open it in a browser unless something looks wrong.
-4. In chat, add a short summary of at most 150 words: the recommended path in one line, two or three sentences of rationale, the runner-up in one line, and a short list of what you could not verify. Do not list the steps, repeat the graph, or repeat the link.
+1. Draft the career data as JSON following `assets/data-schema.md`. Keep each assumption under 70 characters. Keep text fields short.
+2. Go through "Check before building" at the end of `assets/data-schema.md` and fix what it finds.
+3. Read `assets/graph-template.md`. It holds the whole page in one fenced html block. Write that block to a new `.html` file, unchanged except for two placeholders: put the JSON in place of `"__CAREER_DATA__"` (quotes included), and `Career path: <person's name>` in place of `__PAGE_TITLE__`.
+4. Share the page: publish it if your environment can host pages or artifacts, otherwise give the user the HTML file. Do not open it in a browser unless something looks wrong.
+5. In chat, add a short summary of at most 150 words: the recommended path in one line, two or three sentences of rationale, the runner-up in one line, and a short list of what you could not verify. Do not list the steps, repeat the graph, or repeat the link.
 
 The page is a full-screen pan-and-zoom canvas with a left panel (overview, recommendation, paths) and a right panel on click (certifications, study, trade-offs, 10-year outlook, job-post counts, sources). The recommended path is green; each role shows its outlook label.
 
 ## When your environment is limited
 
-This skill assumes web search, file reading and writing, and Python 3. Adapt when one is missing, and say what you did:
+This skill assumes web search and file reading and writing. Adapt when one is missing, and say what you did:
 
 - **No web access:** work from the reference files and your own knowledge, label every fee, requirement and outlook claim as unverified, give no job-post counts, and leave out links you cannot verify.
-- **Cannot run Python:** use the Simpler view. If the person wants the Detailed view, write the career data JSON and tell them to run the build script (see `README.md`).
+- **Cannot write files:** use the Simpler view. If the person wants the Detailed view, give them the career data JSON and say how to put it into the page (see `README.md`).
 - **Cannot read the skill's files:** ask the person to paste the one reference file that fits their field. Do without it if they cannot.
 
 ## Tone and honesty

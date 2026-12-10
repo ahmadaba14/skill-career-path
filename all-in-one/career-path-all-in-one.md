@@ -2,7 +2,7 @@
 
 Use this document whenever the user asks about their career path, where they can take their career, what to do next professionally, how to grow or pivot, which certifications, licences or degrees to pursue, or shares a resume or CV and wants direction. Works for any field and any country.
 
-**How this single file works.** Everything the skill needs is below: the main instructions, then the rules for links and job posts, then one reference file per field. Wherever the instructions say `references/<name>.md`, read that section further down. You cannot run scripts in this mode, so give the Simpler view. If the user wants the Detailed view (an interactive graph), tell them it needs the full bundle with Python 3 (see its README), and offer to write the career data as JSON using the field list in the data-schema section so they can build it later.
+**How this single file works.** Everything the skill needs is below: the main instructions, then the rules for links and job posts, then one reference file per field. Wherever the instructions say `references/<name>.md`, read that section further down. You cannot write files in this mode, so give the Simpler view. If the user wants the Detailed view (an interactive graph), tell them it needs the full bundle (see its README), and offer to write the career data as JSON using the field list in the data-schema section so they can build it later.
 
 ---
 
@@ -103,27 +103,22 @@ Do not build a graph. When the user picks another path, expand it the same way.
 
 ## Output: Detailed view
 
-Spend tokens on the thinking, not markup. Do not read `assets/sample-data.json` or `assets/graph-template.md`.
+Spend tokens on the thinking, not new markup. The page design already exists, so do not redesign it. Do not read `assets/sample-data.json`.
 
-1. Write the career data as JSON following `assets/data-schema.md`. Keep each assumption under 70 characters. Keep text fields short.
-2. From this skill's folder (the folder that holds this file), run the builder in `scripts/build-graph.md` without reading that file (it needs only Python 3 and no packages; use `python` if `python3` is not found):
-
-   ```
-   python3 -c "import re;s=open('scripts/build-graph.md',encoding='utf-8').read();exec(re.search(r'~~~python\n(.*?)\n~~~',s,re.S).group(1),{'__name__':'__main__','__file__':'scripts/build-graph.md'})" <data.json> <output.html>
-   ```
-
-   Fix any error it reports; read its warnings and fix those that are real.
-3. Share the page: publish it if your environment can host pages or artifacts, otherwise give the user the HTML file. Do not open it in a browser unless something looks wrong.
-4. In chat, add a short summary of at most 150 words: the recommended path in one line, two or three sentences of rationale, the runner-up in one line, and a short list of what you could not verify. Do not list the steps, repeat the graph, or repeat the link.
+1. Draft the career data as JSON following `assets/data-schema.md`. Keep each assumption under 70 characters. Keep text fields short.
+2. Go through "Check before building" at the end of `assets/data-schema.md` and fix what it finds.
+3. Read `assets/graph-template.md`. It holds the whole page in one fenced html block. Write that block to a new `.html` file, unchanged except for two placeholders: put the JSON in place of `"__CAREER_DATA__"` (quotes included), and `Career path: <person's name>` in place of `__PAGE_TITLE__`.
+4. Share the page: publish it if your environment can host pages or artifacts, otherwise give the user the HTML file. Do not open it in a browser unless something looks wrong.
+5. In chat, add a short summary of at most 150 words: the recommended path in one line, two or three sentences of rationale, the runner-up in one line, and a short list of what you could not verify. Do not list the steps, repeat the graph, or repeat the link.
 
 The page is a full-screen pan-and-zoom canvas with a left panel (overview, recommendation, paths) and a right panel on click (certifications, study, trade-offs, 10-year outlook, job-post counts, sources). The recommended path is green; each role shows its outlook label.
 
 ## When your environment is limited
 
-This skill assumes web search, file reading and writing, and Python 3. Adapt when one is missing, and say what you did:
+This skill assumes web search and file reading and writing. Adapt when one is missing, and say what you did:
 
 - **No web access:** work from the reference files and your own knowledge, label every fee, requirement and outlook claim as unverified, give no job-post counts, and leave out links you cannot verify.
-- **Cannot run Python:** use the Simpler view. If the person wants the Detailed view, write the career data JSON and tell them to run the build script (see `README.md`).
+- **Cannot write files:** use the Simpler view. If the person wants the Detailed view, give them the career data JSON and say how to put it into the page (see `README.md`).
 - **Cannot read the skill's files:** ask the person to paste the one reference file that fits their field. Do without it if they cannot.
 
 ## Tone and honesty
@@ -1441,7 +1436,7 @@ Directional views from industry trend reports, not forecasts. Confirm with fresh
 
 # Career data schema
 
-Write one JSON file in this shape, then run the builder in `scripts/build-graph.md`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
+Write one JSON file in this shape, then follow the Detailed view steps. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
 
 ```json
 {
@@ -1527,9 +1522,9 @@ Write one JSON file in this shape, then run the builder in `scripts/build-graph.
 
 ## Links and sources
 
-- **Deep links only.** A link must open the exact page that holds the information, never a home page, a general listing or a search page. For a long document, link the section and name it in `where`. The builder warns about home-page links.
+- **Deep links only.** A link must open the exact page that holds the information, never a home page, a general listing or a search page. For a long document, link the section and name it in `where`. Check for home-page links before building.
 - Every role node needs `jobPosts` (counts from the postings you read, see `references/job-post-research.md`) and a posting or board page in its `sources` (with `kind: "job post"`).
 - Every certification, course and degree needs a `url` that points to the **official provider page for that exact credential** (the awarding body or the course host), not a blog, a reseller or a search-result page. Put it on each item in a role's `certs` list and on stand-alone `cert` and `education` nodes.
 - Every role node needs `sources`: 1 to 3 pages that back its outlook, requirements or typical scope (a job-family page, a labour agency report, an industry trend report, a professional body page). Every path needs `sources` too, for its overall case.
-- Use only URLs you opened or that a search returned in this session. Never write a URL from memory. If you cannot verify a link, leave `url` out; the page then shows "official link not verified yet" and the builder warns you. A missing link is better than a wrong one.
+- Use only URLs you opened or that a search returned in this session. Never write a URL from memory. If you cannot verify a link, leave `url` out; the page then shows "official link not verified yet". A missing link is better than a wrong one.
 - Links open in a new tab. Only http and https links are shown.
