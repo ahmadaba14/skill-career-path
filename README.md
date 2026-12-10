@@ -24,12 +24,15 @@ Every certification, licence and course links to its official page. Every role c
 
 ```
 .claude-plugin/
-  plugin.json                 Plugin manifest
   marketplace.json            Lets you add this repo as a marketplace for testing
-skills/career-path/
-  SKILL.md                    The instructions (start here)
-  references/                 One Markdown file per field, plus link and job-post rules
-  assets/                     Graph template, data schema, sample data
+plugin/                       The plugin itself; submit this folder
+  .claude-plugin/plugin.json  Plugin manifest
+  README.md, LICENSE          Shipped with the plugin
+  skills/career-path/
+    SKILL.md                  The instructions (start here)
+    references/               One Markdown file per field, plus link and job-post rules
+    assets/                   Graph template and data schema
+examples/                     Sample career data
 adapters/                     Instruction files for Codex, Gemini CLI and Cursor
 all-in-one/                   Single-file version for chat apps with no file access
 LICENSE                       MIT
@@ -78,15 +81,15 @@ The folder must be named `career-path`. Update later with `git pull` inside that
 - claude.ai or desktop: open Settings, then Capabilities or Skills, and upload `career-path.skill`.
 - Claude Code: unzip `career-path.skill` into `~/.claude/skills/` (user-wide) or `.claude/skills/` (one project). The folder must be named `career-path`.
 
-**Tools that read `SKILL.md` folders** (several coding agents follow this open format): copy the `skills/career-path/` folder into that tool's skills directory. Check the tool's docs for the path.
+**Tools that read `SKILL.md` folders** (several coding agents follow this open format): copy the `plugin/skills/career-path/` folder into that tool's skills directory. Check the tool's docs for the path.
 
 **OpenAI Codex CLI and other tools that read `AGENTS.md`**
-1. Copy `skills/career-path/` into your project (keep the path `skills/career-path/`, or edit the path inside the adapter file).
+1. Copy `plugin/skills/career-path/` into your project as `skills/career-path/` (keep the path `skills/career-path/`, or edit the path inside the adapter file).
 2. Copy `adapters/codex-agents.md` into the project root as `AGENTS.md`, or append it to the file you already have. Edit the path inside it if you used another folder.
 
-**Gemini CLI**: copy `skills/career-path/` into your project and put `adapters/GEMINI.md` in the project root (edit the path inside if needed).
+**Gemini CLI**: copy `plugin/skills/career-path/` into your project as `skills/career-path/` and put `adapters/GEMINI.md` in the project root (edit the path inside if needed).
 
-**Cursor**: copy `skills/career-path/` into your project and save `adapters/cursor-career-path.md` in `.cursor/rules/` as `cursor-career-path.mdc`.
+**Cursor**: copy `plugin/skills/career-path/` into your project as `skills/career-path/` and save `adapters/cursor-career-path.md` in `.cursor/rules/` as `cursor-career-path.mdc`.
 
 **Chat apps with no file access (ChatGPT, Gemini, Copilot, others)**
 1. Open `all-in-one/career-path-all-in-one.md`. It holds the instructions and every reference file in one document, about 30k tokens.
@@ -141,11 +144,11 @@ You do not need a special phrase. Any question about your career direction trigg
 
 If the AI gave you the career data JSON but could not write the page:
 
-1. Open `skills/career-path/assets/graph-template.md` and copy everything inside its html block into a new file called `my-career.html`.
+1. Open `plugin/skills/career-path/assets/graph-template.md` and copy everything inside its html block into a new file called `my-career.html`.
 2. In that file, replace `"__CAREER_DATA__"` (quotes included) with your JSON, and `__PAGE_TITLE__` with a title.
 3. Open `my-career.html` in any browser.
 
-The JSON format is in `skills/career-path/assets/data-schema.md`.
+The JSON format is in `plugin/skills/career-path/assets/data-schema.md`, and there is an example in `examples/sample-data.json`.
 
 ## Add or change a field
 

@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "career-path-planner",
-      "source": "./",
+      "source": "./plugin",
       "description": "Builds a personalised 10-year career path from a resume and a few answers, with certifications, study and one recommended route."
     }
   ]

@@ -127,18 +127,18 @@ The page for the Detailed view. Copy the html block below and replace its two pl
 
 <div class="toolbar" role="toolbar" aria-label="Canvas controls">
   <button id="btn-overview" aria-pressed="true" title="Show or hide the overview panel">Overview</button>
-  <button id="btn-out" aria-label="Zoom out" title="Zoom out">&minus;</button>
+  <button id="btn-out" aria-label="Zoom out" title="Zoom out">−</button>
   <button id="btn-in" aria-label="Zoom in" title="Zoom in">+</button>
   <button id="btn-fit" title="Fit the whole graph on screen">Fit</button>
-  <span class="hint">Drag to pan &middot; scroll to zoom &middot; click a step</span>
+  <span class="hint">Drag to pan · scroll to zoom · click a step</span>
 </div>
 
 <script>
 const DATA = "__CAREER_DATA__";
 
-const NS = "http://www.w3.org/2000/svg";
 const SVG_TAGS = ["svg","g","path","circle","rect","line","text","tspan","title","defs","pattern"];
 const $ = (id) => document.getElementById(id);
+const NS = $("stage").namespaceURI;
 
 /* Build elements without innerHTML so text from the data can never inject markup. */
 function h(tag, attrs, ...kids) {
@@ -153,9 +153,9 @@ function h(tag, attrs, ...kids) {
   }
   return e;
 }
-/* Only http(s) links are allowed, so data can never smuggle in a javascript: URL. */
+/* Only web links are allowed, so data can never smuggle in a javascript: URL. */
 function safeUrl(u) {
-  try { const x = new URL(String(u)); return x.protocol === "https:" || x.protocol === "http:" ? x.href : null; } catch (_) { return null; }
+  try { const x = new URL(String(u)); return /^https?:$/.test(x.protocol) ? x.href : null; } catch (_) { return null; }
 }
 function ext(url, text) {
   const href = safeUrl(url);
@@ -291,7 +291,7 @@ gNodes.append(startG);
 
 /* ---------- Panels ---------- */
 const left = $("left"), right = $("right");
-const narrow = () => window.matchMedia("(max-width: 860px)").matches;
+const narrow = () => matchMedia("(max-width: 860px)").matches;
 
 function legendShape(kind) {
   const svg = h("svg", { width: 20, height: 20, viewBox: "0 0 20 20", "aria-hidden": "true" });
@@ -411,13 +411,13 @@ function setLeft(open) {
 /* ---------- Pan and zoom ---------- */
 let view = { tx: 0, ty: 0, k: 1 };
 let userMoved = false, anim = null;
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const K_MIN = 0.15, K_MAX = 2.5;
 
 function apply() { world.setAttribute("transform", `translate(${view.tx} ${view.ty}) scale(${view.k})`); }
 
 function visibleRect() {
-  const vw = window.innerWidth, vh = window.innerHeight;
+  const vw = innerWidth, vh = innerHeight;
   const r = { x0: 16, y0: 16, x1: vw - 16, y1: vh - 76 };
   if (narrow()) {
     if (!left.hidden) r.y0 = Math.min(vh * 0.55, left.offsetHeight + 24);
@@ -511,7 +511,7 @@ $("btn-in").addEventListener("click", () => zoomAt(innerWidth / 2, innerHeight /
 $("btn-out").addEventListener("click", () => zoomAt(innerWidth / 2, innerHeight / 2, 1 / 1.3, true));
 $("btn-fit").addEventListener("click", () => { userMoved = false; fitAll(true); });
 $("btn-overview").addEventListener("click", () => { setLeft(left.hidden); });
-window.addEventListener("keydown", (e) => {
+addEventListener("keydown", (e) => {
   if (e.target.closest && e.target.closest("button, input, textarea")) { if (e.key === "Escape") clearSelection(); return; }
   const step = 70;
   if (e.key === "+" || e.key === "=") zoomAt(innerWidth / 2, innerHeight / 2, 1.2, true);
@@ -523,7 +523,7 @@ window.addEventListener("keydown", (e) => {
   else if (e.key === "ArrowUp") { view.ty += step; apply(); }
   else if (e.key === "ArrowDown") { view.ty -= step; apply(); }
 });
-window.addEventListener("resize", () => { if (!userMoved) fitAll(false); });
+addEventListener("resize", () => { if (!userMoved) fitAll(false); });
 
 /* ---------- Start ---------- */
 document.title = "Career path: " + (DATA.person?.name || "");

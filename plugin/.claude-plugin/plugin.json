@@ -4,11 +4,14 @@
   "version": "1.0.0",
   "description": "Builds a personalised 10-year career path from a resume and a few answers: branching routes, the certifications, licences and study each step needs, and one recommended path with the reasoning. Works for any field and country.",
   "author": {
-    "name": "ahmadaba14",
-    "url": "https://github.com/ahmadaba14"
+    "name": "ahmadaba14"
   },
-  "homepage": "https://github.com/ahmadaba14/skill-career-path",
-  "repository": "https://github.com/ahmadaba14/skill-career-path",
   "license": "MIT",
-  "keywords": ["career", "resume", "career-planning", "certifications", "job-search"]
+  "keywords": [
+    "career",
+    "resume",
+    "career-planning",
+    "certifications",
+    "job-search"
+  ]
 }

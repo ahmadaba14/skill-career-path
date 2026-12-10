@@ -1,6 +1,6 @@
 # Career data schema
 
-Write one JSON file in this shape, then follow the Detailed view steps in `SKILL.md`. Do not read `sample-data.json`; it is a large example used for tests, and this page is enough.
+Write one JSON file in this shape, then follow the Detailed view steps in `SKILL.md`.
 
 ```json
 {
@@ -22,7 +22,7 @@ Write one JSON file in this shape, then follow the Detailed view steps in `SKILL
       "fit": "Strong | Good | Mixed | Poor",
       "forksFrom": { "pathId": "other-path-id", "nodeId": "node-id" },
       "tradeoffs": "One or two honest sentences on the hard parts",
-      "sources": [ { "title": "Source title", "url": "https://source-page" } ],
+      "sources": [ { "title": "Source title", "url": "<link to the source page>" } ],
       "nodes": [
         {
           "id": "deepen-1",
@@ -35,7 +35,7 @@ Write one JSON file in this shape, then follow the Detailed view steps in `SKILL
           "outlookNote": "One sentence: how this role changes by year 10, and what replaces it if it shrinks",
           "skills": ["Skill one", "Skill two"],
           "certs": [
-            { "name": "Credential name", "provider": "Provider name", "url": "https://official-provider-page", "why": "Why it matters at this step", "duration": "3 months", "cost": "approx. USD 300" }
+            { "name": "Credential name", "provider": "Provider name", "url": "<link to the official provider page>", "why": "Why it matters at this step", "duration": "3 months", "cost": "approx. USD 300" }
           ],
           "jobPosts": {
             "reviewed": 12,
@@ -45,7 +45,7 @@ Write one JSON file in this shape, then follow the Detailed view steps in `SKILL
             "note": "Optional: caveats, such as a small sample"
           },
           "sources": [
-            { "title": "Page title", "url": "https://exact-page-or-section", "kind": "job post | report | credential | agency", "where": "Section or page where the claim sits", "note": "What it supports (optional)" }
+            { "title": "Page title", "url": "<link to the exact page or section>", "kind": "job post | report | credential | agency", "where": "Section or page where the claim sits", "note": "What it supports (optional)" }
           ]
         },
         {
@@ -53,7 +53,7 @@ Write one JSON file in this shape, then follow the Detailed view steps in `SKILL
           "type": "cert",
           "title": "Credential name",
           "provider": "Provider name",
-          "url": "https://official-provider-page",
+          "url": "<link to the official provider page>",
           "year": 1,
           "summary": "Why now"
         },
@@ -91,7 +91,7 @@ Write one JSON file in this shape, then follow the Detailed view steps in `SKILL
 - Every certification, course and degree needs a `url` that points to the **official provider page for that exact credential** (the awarding body or the course host), not a blog, a reseller or a search-result page. Put it on each item in a role's `certs` list and on stand-alone `cert` and `education` nodes.
 - Every role node needs `sources`: 1 to 3 pages that back its outlook, requirements or typical scope (a job-family page, a labour agency report, an industry trend report, a professional body page). Every path needs `sources` too, for its overall case.
 - Use only URLs you opened or that a search returned in this session. Never write a URL from memory. If you cannot verify a link, leave `url` out; the page then shows "official link not verified yet". A missing link is better than a wrong one.
-- Links open in a new tab. Only http and https links are shown.
+- Links open in a new tab. Only full web links are shown.
 
 ## Check before building
 
@@ -100,5 +100,5 @@ The page breaks or misleads if these are wrong:
 - `recommendedPathId` matches a path `id`, and every `forksFrom.nodeId` matches a node `id`.
 - Every path has at least one node, and node `id` values are unique.
 - Every node has a `type` of `role`, `cert` or `education` and a numeric `year` from 0 to `horizonYears`.
-- Every link starts with `https://` or `http://` and points to an exact page, not a home page.
+- Every link is a full web link and points to an exact page, not a home page.
 - Inside the page, write any `</` within a text value as `<\/`, so the data cannot end the page's script early.

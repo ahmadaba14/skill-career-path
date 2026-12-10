@@ -99,7 +99,7 @@ Do not build a graph. When the user picks another path, expand it the same way.
 
 ## Output: Detailed view
 
-Spend tokens on the thinking, not new markup. The page design already exists, so do not redesign it. Do not read `assets/sample-data.json`.
+Spend tokens on the thinking, not new markup. The page design already exists, so do not redesign it.
 
 1. Draft the career data as JSON following `assets/data-schema.md`. Keep each assumption under 70 characters. Keep text fields short.
 2. Go through "Check before building" at the end of `assets/data-schema.md` and fix what it finds.
@@ -114,7 +114,7 @@ The page is a full-screen pan-and-zoom canvas with a left panel (overview, recom
 This skill assumes web search and file reading and writing. Adapt when one is missing, and say what you did:
 
 - **No web access:** work from the reference files and your own knowledge, label every fee, requirement and outlook claim as unverified, give no job-post counts, and leave out links you cannot verify.
-- **Cannot write files:** use the Simpler view. If the person wants the Detailed view, give them the career data JSON and say how to put it into the page (see `README.md`).
+- **Cannot write files:** use the Simpler view. If the person wants the Detailed view, give them the career data JSON so they can build the page later.
 - **Cannot read the skill's files:** ask the person to paste the one reference file that fits their field. Do without it if they cannot.
 
 ## Tone and honesty

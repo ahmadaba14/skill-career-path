@@ -17,7 +17,7 @@ Covers product management, technical product management, product operations, and
 
 ## Credentials and learning
 Credentials matter less than a record of shipped products. Verify names and fees before recommending.
-- Scrum.org PSPO, Scrum Alliance CSPO: cheap signals for agile settings
+- PSPO (Professional Scrum), Scrum Alliance CSPO: cheap signals for agile settings
 - Pragmatic Institute and other product training: useful for structure
 - PMP, PgMP, and PMI credentials: valued in program and project roles, especially in large or government-linked organisations
 - SAFe Product Owner/Product Manager: valued in large enterprises that use SAFe
